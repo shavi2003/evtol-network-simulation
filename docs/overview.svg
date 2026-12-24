@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="394" viewBox="0 0 1280 394" font-family="Arial, sans-serif">
+<rect width="1280" height="394" rx="16" fill="#092633"/>
+<path d="M687 32V362" stroke="#345568"/>
+<g font-size="16" letter-spacing="2" font-weight="bold" fill="#88ebc3">
+<text x="38" y="43">REFERENCE NETWORK</text>
+<text x="727" y="43">MEAN WAIT TO TAKE-OFF</text>
+</g>
+<text x="642" text-anchor="end" y="43" font-size="16" fill="#c8dfe2">Seed 42  /  07:39 elapsed</text>
+<g transform="translate(19,49)">
+      <defs>
+        <pattern id="dots" x="0" y="0" width="19" height="19" patternUnits="userSpaceOnUse">
+          <circle cx="1" cy="1" r="1" fill="#1c4250"/>
+        </pattern>
+        <g id="plane" fill="currentColor">
+          <path d="M-10 -2 L-1 -2 L-5 -13 L-2 -13 L5 -2 L11 -2 Q17 0 11 2 L5 2 L-2 13 L-5 13 L-1 2 L-10 2 L-13 6 L-15 6 L-13 0 L-15 -6 L-13 -6 Z"/>
+          <path d="M-9 -10H4 M-9 10H4" stroke="currentColor" stroke-width="1.7"/>
+        </g>
+      </defs>
+      <rect width="640" height="300" fill="#092633"/><rect width="640" height="300" fill="url(#dots)"/>
+      <g><path d="M106 61 Q320 15 534 61" fill="none" stroke="#406371" stroke-dasharray="4 6" stroke-width="1.4"/><path d="M106 61 Q337.6641182458453 107.52672691448427 534 239" fill="none" stroke="#406371" stroke-dasharray="4 6" stroke-width="1.4"/><path d="M106 61 Q152 150 106 239" fill="none" stroke="#406371" stroke-dasharray="4 6" stroke-width="1.4"/><path d="M534 61 Q320 107 106 61" fill="none" stroke="#406371" stroke-dasharray="4 6" stroke-width="1.4"/><path d="M534 61 Q580 150 534 239" fill="none" stroke="#406371" stroke-dasharray="4 6" stroke-width="1.4"/><path d="M534 61 Q337.6641182458453 192.47327308551573 106 239" fill="none" stroke="#406371" stroke-dasharray="4 6" stroke-width="1.4"/><path d="M534 239 Q302.3358817541547 192.47327308551573 106 61" fill="none" stroke="#406371" stroke-dasharray="4 6" stroke-width="1.4"/><path d="M534 239 Q488 150 534 61" fill="none" stroke="#406371" stroke-dasharray="4 6" stroke-width="1.4"/><path d="M534 239 Q320 285 106 239" fill="none" stroke="#406371" stroke-dasharray="4 6" stroke-width="1.4"/><path d="M106 239 Q60 150 106 61" fill="none" stroke="#406371" stroke-dasharray="4 6" stroke-width="1.4"/><path d="M106 239 Q302.3358817541547 107.52672691448427 534 61" fill="none" stroke="#406371" stroke-dasharray="4 6" stroke-width="1.4"/><path d="M106 239 Q320 193 534 239" fill="none" stroke="#406371" stroke-dasharray="4 6" stroke-width="1.4"/></g><g><path d="M534 239 Q488 150 534 61" stroke="#71efc1" stroke-opacity=".45" stroke-width="1.8" fill="none"/><g transform="translate(512.8246690024596 124.93208948156806)" color="#71efc1"><title>Aircraft 4 · C to B · 2 passengers</title><circle r="17" fill="#0a2633" opacity=".9"/><use xlink:href="#plane" transform="rotate(-81.71717655596346)"/></g><path d="M534 61 Q320 107 106 61" stroke="#71efc1" stroke-opacity=".45" stroke-width="1.8" fill="none"/><g transform="translate(247.52204146764055 81.36177279938371)" color="#71efc1"><title>Aircraft 2 · B to A · 2 passengers</title><circle r="17" fill="#0a2633" opacity=".9"/><use xlink:href="#plane" transform="rotate(-175.83616627551976)"/></g><path d="M534 61 Q580 150 534 239" stroke="#71efc1" stroke-opacity=".45" stroke-width="1.8" fill="none"/><g transform="translate(556.959488475751 153.735213069858)" color="#71efc1"><title>Aircraft 3 · B to C · 3 passengers</title><circle r="17" fill="#0a2633" opacity=".9"/><use xlink:href="#plane" transform="rotate(91.242646866986)"/></g><path d="M534 239 Q320 285 106 239" stroke="#71efc1" stroke-opacity=".45" stroke-width="1.8" fill="none"/><g transform="translate(322.0814040079278 261.9978242296092)" color="#71efc1"><title>Aircraft 5 · C to D · 1 passengers</title><circle r="17" fill="#0a2633" opacity=".9"/><use xlink:href="#plane" transform="rotate(179.88021328057616)"/></g><path d="M106 61 Q152 150 106 239" stroke="#71efc1" stroke-opacity=".45" stroke-width="1.8" fill="none"/><g transform="translate(125.90279586821067 117.3403893045492)" color="#71efc1"><title>Aircraft 6 · A to D · 2 passengers</title><circle r="17" fill="#0a2633" opacity=".9"/><use xlink:href="#plane" transform="rotate(79.26052008215112)"/></g></g><g><g transform="translate(106 61)" text-anchor="middle"><circle r="30" fill="#0d3341" stroke="#35606a"/><circle r="21" fill="#164858" stroke="#82b9c3" stroke-width="1.5"/><text y="7" fill="white" font-size="21" font-weight="bold">A</text><path d="M-1 -8L-7 1H-2L-4 8L4 -2H0L2 -8Z" fill="#ffc77c" transform="translate(-80 0)"/><text x="-59" y="5" fill="#c5e0e4" font-size="15">1/2</text></g><g transform="translate(534 61)" text-anchor="middle"><circle r="30" fill="#0d3341" stroke="#35606a"/><circle r="21" fill="#164858" stroke="#82b9c3" stroke-width="1.5"/><text y="7" fill="white" font-size="21" font-weight="bold">B</text><path d="M-1 -8L-7 1H-2L-4 8L4 -2H0L2 -8Z" fill="#ffc77c" transform="translate(46 0)"/><text x="67" y="5" fill="#c5e0e4" font-size="15">0/0</text></g><g transform="translate(534 239)" text-anchor="middle"><circle r="30" fill="#0d3341" stroke="#35606a"/><circle r="21" fill="#164858" stroke="#82b9c3" stroke-width="1.5"/><text y="7" fill="white" font-size="21" font-weight="bold">C</text><path d="M-1 -8L-7 1H-2L-4 8L4 -2H0L2 -8Z" fill="#ffc77c" transform="translate(46 0)"/><text x="67" y="5" fill="#c5e0e4" font-size="15">1/1</text></g><g transform="translate(106 239)" text-anchor="middle"><circle r="30" fill="#0d3341" stroke="#35606a"/><circle r="21" fill="#164858" stroke="#82b9c3" stroke-width="1.5"/><text y="7" fill="white" font-size="21" font-weight="bold">D</text><path d="M-1 -8L-7 1H-2L-4 8L4 -2H0L2 -8Z" fill="#ffc77c" transform="translate(-80 0)"/><text x="-59" y="5" fill="#c5e0e4" font-size="15">0/0</text></g></g>
+    </g>
+<text x="38" y="369" font-size="16" fill="#c8dfe2">4 vertiports  ·  12 routes  ·  8 aircraft</text>
+<path transform="translate(428,363)" d="M-1 -8L-7 1H-2L-4 8L4 -2H0L2 -8Z" fill="#ffc77c"/>
+<text x="441" y="369" fill="#c8dfe2" font-size="16">Busy / total chargers</text>
+<text x="727" y="76" fill="#c8dfe2" font-size="18">80 matched days at 36 passengers per hour</text><g transform="translate(727,128)">
+ <text font-size="20" fill="#ecf7fd">Reference  ·  mixed charging</text>
+ <text x="506" text-anchor="end" font-size="23" font-weight="bold" fill="white">40.6 min</text>
+ <rect y="17" width="506" rx="5" height="13" fill="#234551"/>
+ <rect y="17" width="456.74" rx="5" height="13" fill="#96baca"/>
+ </g><g transform="translate(727,214)">
+ <text font-size="20" fill="#ecf7fd">14 aircraft  ·  1 charger per port</text>
+ <text x="506" text-anchor="end" font-size="23" font-weight="bold" fill="white">23.7 min</text>
+ <rect y="17" width="506" rx="5" height="13" fill="#234551"/>
+ <rect y="17" width="266.55" rx="5" height="13" fill="#71efc1"/>
+ </g><g transform="translate(727,300)">
+ <text font-size="20" fill="#ecf7fd">14 aircraft  ·  2 chargers per port</text>
+ <text x="506" text-anchor="end" font-size="23" font-weight="bold" fill="white">14.0 min</text>
+ <rect y="17" width="506" rx="5" height="13" fill="#234551"/>
+ <rect y="17" width="157.16" rx="5" height="13" fill="#71efc1"/>
+ </g></svg>

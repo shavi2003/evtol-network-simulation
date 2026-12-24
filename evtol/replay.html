@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>eVTOL network · Flight replay</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102f3a;--hint:#526a73;--edge:#d3dfdf;--ocean:#006f69;--mint:#70edc0}
+body{margin:0;background:#f3f6f5;color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1170px,94%);margin:0 auto;padding:23px 0 26px}
+header,.between,.numbers,.transport,.switch,.brand{display:flex;align-items:center}
+header,.between{justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--edge);padding-bottom:17px}
+.brand{gap:10px;font-size:17px;font-weight:700;letter-spacing:-.45px}
+.eyebrow,small,th,output{font:600 12px/1.35 ui-monospace,"SFMono-Regular",Consolas,monospace;letter-spacing:1px;text-transform:uppercase}
+.eyebrow,small,th{color:var(--hint)}
+h1{font-size:clamp(26px,3.4vw,38px);letter-spacing:-1.6px;line-height:1.15;margin:0 0 6px}
+h2{font-size:18px;font-weight:650;letter-spacing:-.45px;margin:0}
+p{margin:0;color:var(--hint);font-size:14px}
+.heading{margin:23px 0 21px}
+button{background:none;color:inherit;font:inherit;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #e99932;outline-offset:2px}
+.switch{background:#e4eae9;border-radius:10px;padding:4px;gap:2px}
+.switch button{font-size:14px;font-weight:600;border-radius:7px;padding:9px 15px}
+.switch button[aria-pressed=true]{background:var(--ink);color:white}
+.switch button:hover:not([aria-pressed=true]){background:#f7f9f9}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+.card{border:1px solid var(--edge);background:white;border-radius:15px;overflow:hidden}
+.map{background:#092633;color:white;display:flex;flex-direction:column;border:0}
+.mapTop{padding:18px 22px 0}
+.mapTop small{color:#abcbcf}
+#clock{color:var(--mint);font-size:19px;letter-spacing:.4px}
+#map{display:block;width:100%;flex:1;min-height:200px;max-height:380px}
+.transport{gap:12px;padding:13px 20px;background:#123543}
+.transport button{display:flex;align-items:center;justify-content:center;border-radius:7px;background:#234654;font-weight:600;height:34px;min-width:44px}
+#play{background:var(--mint);color:#063b3d;width:40px;min-width:40px}
+#speed{font-size:13px}
+input[type=range]{accent-color:var(--mint);min-width:50px;width:100%;cursor:pointer}
+.transport small{font-size:12px;color:#d3e8eb;letter-spacing:0}
+.side{padding:21px 23px;display:flex;flex-direction:column;justify-content:space-between;gap:15px}
+.numbers{justify-content:space-between;padding-bottom:19px;border-bottom:1px solid var(--edge)}
+.numbers b{display:block;line-height:1.2;font-size:32px;letter-spacing:-1px}
+.numbers span{display:block;color:var(--hint);font-size:13px}
+.numbers div:first-child b{color:var(--ocean)}
+#chart{width:100%;display:block;margin-top:6px}
+.chip{font-size:12px;color:var(--ocean);font-weight:600;padding:3px 9px;background:#e2f6ed;border-radius:5px}
+
+.legend{display:flex;flex-wrap:wrap;gap:15px;color:#c9dfe4;font-size:12px;padding:0 20px 14px}
+.legend span{display:flex;align-items:center;gap:6px}
+.key{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--mint)}
+.key.empty{background:#ffc77c}
+.comparison{margin-top:16px;padding:19px 23px 12px}
+.scroller{overflow:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;margin-top:12px;text-align:right}
+td,th{padding:10px 13px;border-top:1px solid #e3eae9}
+th{font-size:11px;letter-spacing:.7px}
+td:first-child,th:first-child{text-align:left}
+td:first-child{font-weight:600}
+tr.current td{background:#e6f5ef}
+.bar{display:inline-block;width:80px;background:#dce9e8;border-radius:3px;margin-right:11px;vertical-align:middle;overflow:hidden}
+.bar:after{content:'';display:block;height:7px;width:var(--p);background:#168779}
+details{margin:15px 2px 0;font-size:13px;color:var(--hint)}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px;max-width:84ch}
+@media(max-width:875px){
+ .grid{grid-template-columns:1fr}.heading{align-items:flex-start;flex-direction:column}
+ .grid .side{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:15px 30px}
+ .numbers{border:0;padding:0}.chartBox{grid-column:2;grid-row:1/4}
+ .heading{margin:18px 0 14px}.switch{width:100%}.switch button{flex:1;padding:9px 4px}
+}
+@media(max-width:620px){
+ main{padding:16px 0}.grid .side{display:flex;align-items:stretch}.side,.comparison{padding:15px}
+ .comparison .between{align-items:start;flex-direction:column;gap:2px}
+ .eyebrow{font-size:10px;max-width:145px;text-align:right}header{padding-bottom:12px}
+ .switch button{font-size:12px}.transport{gap:6px;padding:10px}.transport small{display:none}
+ .mapTop{padding:12px 14px 0}.legend{gap:9px;padding:0 12px 9px;font-size:11px}
+ .numbers{justify-content:space-around}.brand{font-size:15px}.bar{display:none}
+ td,th{padding:9px 10px;font-size:12px}th{font-size:10px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">
+    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="9" fill="#103643"/>
+      <path d="M9 9L23 23M9 23L23 9" stroke="#75f0b9" stroke-width="2"/>
+      <g fill="#75f0b9"><circle cx="9" cy="9" r="3"/><circle cx="9" cy="23" r="3"/><circle cx="23" cy="9" r="3"/><circle cx="23" cy="23" r="3"/></g>
+    </svg>
+    eVTOL network
+  </div>
+  <div class="eyebrow" id="meta"></div>
+</header>
+<div class="between heading">
+  <div><h1>Flight replay</h1><p id="description"></p></div>
+  <div class="switch" id="switch" aria-label="Choose infrastructure" role="group"></div>
+</div>
+<div class="grid">
+  <section class="card map" aria-label="Network and playback controls">
+    <div class="between mapTop"><small>Time since opening</small><output id="clock"></output></div>
+    <svg viewBox="0 0 640 300" id="map" role="img" aria-label="Schematic of aircraft flying between four vertiports">
+      <defs>
+        <pattern id="dots" x="0" y="0" width="19" height="19" patternUnits="userSpaceOnUse">
+          <circle cx="1" cy="1" r="1" fill="#1c4250"/>
+        </pattern>
+        <g id="plane" fill="currentColor">
+          <path d="M-10 -2 L-1 -2 L-5 -13 L-2 -13 L5 -2 L11 -2 Q17 0 11 2 L5 2 L-2 13 L-5 13 L-1 2 L-10 2 L-13 6 L-15 6 L-13 0 L-15 -6 L-13 -6 Z"/>
+          <path d="M-9 -10H4 M-9 10H4" stroke="currentColor" stroke-width="1.7"/>
+        </g>
+      </defs>
+      <rect width="640" height="300" fill="url(#dots)"/>
+      <g id="paths"></g><g id="air"></g><g id="ports"></g>
+    </svg>
+    <div class="legend">
+      <span><i class="key"></i>Passenger flight</span><span><i class="key empty"></i>Empty flight</span>
+      <span>⚡ Busy / total chargers</span>
+    </div>
+    <div class="transport">
+      <button id="play" aria-label="Play" title="Play or pause"></button>
+      <small>0 h</small>
+      <input aria-label="Minutes since opening" type="range" id="time" min="0" max="720" step=".01" value="459">
+      <small>12 h</small>
+      <button id="speed" title="Change playback speed" aria-label="Playback speed">60×</button>
+      <button id="reset" title="Return to opening" aria-label="Return to opening">↺</button>
+    </div>
+  </section>
+  <section class="card side" aria-label="Day statistics">
+    <div class="between"><h2>At this minute</h2><span id="phase" class="chip"></span></div>
+    <div class="numbers">
+      <div><b id="waiting"></b><span>Awaiting take-off</span></div>
+      <div><b id="airborne"></b><span>Airborne</span></div>
+      <div><b id="completed"></b><span>Completed trips</span></div>
+    </div>
+    <div class="chartBox">
+      <div class="between"><h2>Passenger backlog</h2><p id="peak"></p></div>
+      <svg id="chart" viewBox="0 0 412 174" role="img" aria-label="Passenger backlog over twelve hours"></svg>
+    </div>
+    <p id="note"></p>
+  </section>
+</div>
+<section class="card comparison">
+  <div class="between"><h2>Full-day comparison</h2><p id="paired"></p></div>
+  <div class="scroller">
+    <table>
+      <thead><tr><th>Layout</th><th>Flights</th><th>Empty</th><th>Mean wait</th><th>Off within 60 min</th><th>Completed</th></tr></thead>
+      <tbody id="body"></tbody>
+    </table>
+  </div>
+</section>
+<details><summary>How to read this simulation</summary>
+  <p>Each layout uses the same passenger requests. The reference has eight aircraft and three chargers split 2 / 0 / 1 / 0. Both alternatives have 14 aircraft, five stands per port and 15-minute departures on each route. Comparing the two alternatives isolates charger provision.</p>
+  <p>Waiting counts passengers through take-off, including those boarding. The chart samples the queue once a minute. Aircraft positions interpolate between take-off and landing on schematic routes. Each leg is 30 km. Hover over a flight to see its load.</p>
+  <p>Full-day percentages use all requests, including unfinished journeys. This is one synthetic day from an independent implementation of a University of Bristol modelling project. See the repository for repeated runs and assumptions.</p>
+</details>
+</main>
+<script>
+"use strict";
+const data = __REPLAY_DATA__;
+const el = id => document.getElementById(id);
+const ports = [[106,61],[534,61],[534,239],[106,239]];
+const names = ["Reference","1 charger / port","2 chargers / port"];
+const palette = ["#71efc1","#ffc77c"];
+const asPercent = value => value === null ? "—" : (100*value).toFixed(1)+"%";
+let active = 0, playing = false, minute = 459, speed = 60, last = null;
+const maxQueue = Math.max(10,Math.ceil(Math.max(...data.days.flatMap(d=>d.queue))/10)*10);
+const plotX = t => 30 + 370*t/720;
+const plotY = y => 147 - 122*y/maxQueue;
+function route(a,b) {
+  const [x,y]=ports[a], [u,v]=ports[b];
+  const angle=Math.atan2(v-y,u-x);
+  const cx=(x+u)/2+Math.sin(angle)*46, cy=(y+v)/2-Math.cos(angle)*46;
+  return {x,y,u,v,cx,cy,d:"M"+x+" "+y+" Q"+cx+" "+cy+" "+u+" "+v};
+}
+for (let a=0;a<4;a++) for(let b=0;b<4;b++) if(a!==b){
+  el("paths").innerHTML+='<path d="'+route(a,b).d+'" fill="none" stroke="#406371" stroke-dasharray="4 6" stroke-width="1.4"/>';
+}
+function chart(day) {
+  let svg = '<g fill="#60747b" font-size="12">';
+  for (let i=0;i<=2;i++){
+    const val = maxQueue*i/2, y=plotY(val);
+    svg+='<path stroke="#dae5e4" d="M30 '+y+'H400"/><text text-anchor="end" x="24" y="'+(y+4)+'">'+val+'</text>';
+  }
+  for(let i=0;i<=12;i+=2) svg+='<text text-anchor="middle" x="'+plotX(60*i)+'" y="167">'+i+'h</text>';
+  const path = day.queue.map((v,i)=>plotX(i).toFixed(1)+','+plotY(v).toFixed(1)).join(" ");
+  el("chart").innerHTML=svg+'</g><rect x="'+plotX(600)+'" y="25" width="'+(400-plotX(600))+'" height="122" fill="#eff2f3"/>'+
+    '<polygon points="30,147 '+path+' 400,147" fill="#d7f4e9"/><polyline points="'+path+'" fill="none" stroke="#008476" stroke-width="1.5"/>'+
+    '<path id="cursor" stroke="#133742" stroke-width="1.3" stroke-dasharray="3 3"/><circle id="dot" r="4.5" fill="#0d3443" stroke="white" stroke-width="1.5"/>';
+}
+function select(i){
+  active=i;
+  const d=data.days[i];
+  el("description").textContent=d.fleet+" aircraft  ·  "+d.stands+" stands per port  ·  "+d.interval+" min route interval";
+  [...el("switch").children].forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
+  [...el("body").children].forEach((row,j)=>row.classList.toggle("current",i===j));
+  el("peak").textContent="Peak of "+Math.max(...d.queue);
+  el("note").textContent="New requests stop at hour 10. The fleet has two more hours to clear the remaining backlog.";
+  chart(d);
+  draw();
+}
+function draw(){
+  const d=data.days[active], t=minute;
+  el("time").value=t;
+  el("clock").textContent=[Math.floor(t/60),Math.floor(t)%60,Math.floor(t*60)%60].map(x=>String(x).padStart(2,"0")).join(":");
+  el("waiting").textContent=d.queue[Math.floor(t)];
+  el("phase").textContent=t<600?"Open":t<720?"Clearing":"Closed";
+  el("completed").textContent=d.completed.filter(end=>end<=t).length;
+  const flying=d.flights.filter(f=>f[5]!==null && f[5]<=t && (f[6]===null||f[6]>t));
+  el("airborne").textContent=flying.length;
+  el("ports").innerHTML=ports.map(([x,y],p)=>{
+    const busy=d.charges.filter(([port,start,end])=>port===p&&start<=t&&end>t).length;
+    const dx=x>320?63:-63;
+    return '<g transform="translate('+x+' '+y+')" text-anchor="middle">'+
+      '<circle r="30" fill="#0d3341" stroke="#35606a"/><circle r="21" fill="#164858" stroke="#82b9c3" stroke-width="1.5"/>'+
+      '<text y="7" fill="white" font-size="21" font-weight="bold">'+("ABCD"[p])+'</text>'+
+      '<path d="M-1 -8L-7 1H-2L-4 8L4 -2H0L2 -8Z" fill="#ffc77c" transform="translate('+(dx-17)+' 0)"/>'+
+      '<text x="'+(dx+4)+'" y="5" fill="#c5e0e4" font-size="15">'+busy+'/'+d.chargers[p]+'</text></g>';
+  }).join("");
+  el("air").innerHTML=flying.map(([id,a,b,load,assigned,dep,land])=>{
+    const {x,y,u,v,cx,cy,d}=route(a,b);
+    const margin=x===u ? 0.22 : 0.10;
+    const f=margin+(1-2*margin)*Math.min(1,(t-dep)/((land??(dep+10))-dep)), g=1-f;
+    const px=g*g*x+2*f*g*cx+f*f*u, py=g*g*y+2*f*g*cy+f*f*v;
+    const angle=Math.atan2(g*(cy-y)+f*(v-cy),g*(cx-x)+f*(u-cx))*180/Math.PI;
+    const color=palette[load?0:1];
+    return '<path d="'+d+'" stroke="'+color+'" stroke-opacity=".45" stroke-width="1.8" fill="none"/>'+
+      '<g transform="translate('+px+' '+py+')" color="'+color+'"><title>Aircraft '+id+' · '+("ABCD"[a])+' to '+("ABCD"[b])+' · '+load+' passengers</title>'+
+      '<circle r="17" fill="#0a2633" opacity=".9"/><use href="#plane" transform="rotate('+angle+')"/></g>';
+  }).join("");
+  const x=plotX(t);
+  el("cursor").setAttribute("d","M"+x+" 20 V147");
+  el("dot").setAttribute("cx",x);
+  el("dot").setAttribute("cy",plotY(d.queue[Math.floor(t)]));
+}
+function play(value){
+  playing=value;
+  last=null;
+  if(playing && minute>=720) minute=0;
+  el("play").setAttribute("aria-label",playing?"Pause":"Play");
+  el("play").innerHTML=playing?"❚❚":"▶";
+}
+function frame(now){
+  if(playing){
+    if(last!==null) minute=Math.min(720,minute+Math.min(now-last,200)*speed/60000);
+    last=now;
+    if(minute===720) play(false);
+    draw();
+  }
+  requestAnimationFrame(frame);
+}
+el("meta").textContent=data.demand+" passengers/h  ·  Seed "+data.seed;
+el("paired").textContent=data.days[0].summary.arrivals+" identical requests across three layouts";
+data.days.forEach((d,i)=>{
+  const btn=document.createElement("button");
+  btn.textContent=names[i];
+  btn.onclick=()=>select(i);
+  el("switch").append(btn);
+  const r=d.summary;
+  const wait=r.wait_min===null?"—":r.wait_min.toFixed(1)+" min";
+  el("body").innerHTML+='<tr><td>'+names[i]+'</td><td>'+r.flights+'</td><td>'+r.empty_flights+'</td><td>'+wait+
+    '</td><td><span class="bar" style="--p:'+(100*r.timely_rate)+'%"></span>'+asPercent(r.timely_rate)+'</td><td>'+asPercent(r.completion_rate)+'</td></tr>';
+});
+el("time").oninput=event=>{minute=Number(event.target.value);draw()};
+el("play").onclick=()=>play(!playing);
+el("speed").onclick=()=>{speed=({60:300,300:900,900:60})[speed];el("speed").textContent=speed+"×"};
+el("reset").onclick=()=>{play(false);minute=0;draw()};
+select(0);
+play(false);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
